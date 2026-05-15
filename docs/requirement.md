@@ -3,6 +3,10 @@
 시스템 관제 자동화 스크립트 개발  
 쉽게 말하면, **리눅스 서버 운영 미션**  
 
+#### 나의 개발 환경  
+- Mac OS (Silicon M1 Pro Chipset)  
+- docker desktop (cli만 사용 예정)  
+
 <br>
 
 ## 🟢 1. 미션 소개  
