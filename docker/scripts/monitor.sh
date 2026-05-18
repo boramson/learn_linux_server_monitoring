@@ -44,11 +44,16 @@ rotate_log_if_needed() {
         return 0
     fi
 
-    local i
-    i=$((MAX_LOG_FILES - 1))
+    # 가장 오래된 백업 파일을 먼저 지운다.
+    # 예: MAX_LOG_FILES=10이면 monitor.log.10을 삭제한다.
+    # 그래야 아래에서 monitor.log.9를 monitor.log.10으로 안전하게 밀어낼 수 있다.
+    rm -f "$LOG_FILE.$MAX_LOG_FILES"
 
     # 오래된 백업 파일 번호를 뒤로 민다.
     # 예: monitor.log.9 -> monitor.log.10, monitor.log.8 -> monitor.log.9
+    local i
+    i=$((MAX_LOG_FILES - 1))
+
     while [ "$i" -ge 1 ]; do
         if [ -f "$LOG_FILE.$i" ]; then
             mv "$LOG_FILE.$i" "$LOG_FILE.$((i + 1))"
