@@ -66,7 +66,6 @@
 ### 🟡 1. 기본 보안 및 네트워크 설정  
 
 #### ⚫️ SSH 설정  
-
 - SSH 접속 포트를 20022로 변경한다.  
 - Root 원격 로그인을 차단한다.  
 - 확인 방법(예시)  
@@ -74,7 +73,6 @@
     - 포트 리슨 상태 확인: ss -tulnp 후 sshd 관련 라인 확인  
 
 #### ⚫️ 방화벽 설정(택1)  
-
 - UFW 또는 firewalld 중 하나를 선택해 활성화한다.  
 - 인바운드 허용 포트는 TCP 20022(SSH), TCP 15034(APP)만 허용한다.  
 - 확인 방법(예시)  
@@ -86,25 +84,21 @@
 ### 🟡 2. 계정/그룹/권한 체계(협업 + 최소 권한)  
 
 #### ⚫️ 생성 계정  
-
 - agent-admin (운영/관리, cron 실행자)  
 - agent-dev (개발/운영, monitor.sh 작성자)  
 - agent-test (QA/테스트)  
 
 #### ⚫️ 생성 그룹  
-
 - agent-common: admin, dev, test  
 - agent-core: admin, dev  
 
 #### ⚫️ 디렉토리 구조(AGENT_HOME 기준)  
-
 - $AGENT_HOME  
 - $AGENT_HOME/upload_files  
 - $AGENT_HOME/api_keys  
 - /var/log/agent-app  
 
 #### ⚫️ 접근 권한(핵심 정책)  
-
 - upload_files: group=agent-common, R/W 가능  
 - api_keys 및 /var/log/agent-app: group=agent-core ONLY, R/W 가능  
 - 확인 방법(예시)  
@@ -116,7 +110,6 @@
 ### 🟡 3. 애플리케이션 실행 환경 구성(제공 Python 앱)  
 
 #### ⚫️ 환경 변수  
-
 - AGENT_HOME: 예) /home/agent-admin/agent-app  
 - AGENT_PORT: 15034  
 - AGENT_UPLOAD_DIR: $AGENT_HOME/upload_files  
@@ -124,23 +117,21 @@
 - AGENT_LOG_DIR: /var/log/agent-app (미지정 시 기본값이므로 지정 권장)  
 
 #### ⚫️ 키 파일 생성  
-
 - 경로: $AGENT_HOME/api_keys/t_secret.key  
 - 내용: agent_api_key_test (1줄)  
 
 #### ⚫️ 앱 실행 및 성공 기준  
-
 - 일반 계정으로 실행(루트 실행 금지)  
 - Boot Sequence 5단계가 모두 [OK]로 출력되고, 마지막에 "Agent READY"가 출력되어야 한다.  
 - 앱이 0.0.0.0:15034로 LISTEN 상태가 되어야 한다.  
 - 참고: 앱 종료는 Ctrl+C로 수행한다.  
+
 
 <br>
 
 ### 🟡 4. 시스템 관제 자동화 스크립트(monitor.sh) 구현  
 
 #### ⚫️ 파일 위치/권한 정책  
-
 - 경로: $AGENT_HOME/bin/monitor.sh  
 - 소유자: agent-dev  
 - 그룹: agent-core  
@@ -148,29 +139,24 @@
 - cron 실행 계정: agent-admin (agent-admin은 agent-core에 포함되어 실행 가능해야 함)  
 
 #### ⚫️ Health Check(실패 시 종료)  
-
 - 프로세스: agent_app.py(또는 제공 앱 파일명) 실행 상태를 확인하고, 비정상 시 exit 1  
 - 포트: TCP 15034 LISTEN 상태 확인, 비정상 시 exit 1  
 
 #### ⚫️ 상태 점검(경고만 출력)  
-
 - 방화벽(UFW 또는 firewalld) 활성화 상태를 점검한다.  
 - 비활성 상태면 [WARNING]을 출력하되, 스크립트는 종료하지 않는다.  
 
 #### ⚫️ 자원 수집  
-
 - CPU 사용률(%)  
 - 메모리 사용률(%)  
 - 디스크 사용률(Root partition, Used %)  
 
 #### ⚫️ 임계값 경고(경고만 출력)  
-
 - CPU > 20%: [WARNING]  
 - MEM > 10%: [WARNING]  
 - DISK_USED > 80%: [WARNING]  
 
 #### ⚫️ 로그 기록  
-
 - 로그 파일: /var/log/agent-app/monitor.log  
 - 로그 포맷  
     - [YYYY-MM-DD HH:MM:SS] PID:... CPU:..% MEM:..% DISK_USED:..%  
@@ -180,7 +166,6 @@
 <br>
 
 ### 🟡 5. 자동 실행(cron) 설정  
-
 - agent-admin 계정의 crontab으로 monitor.sh를 매분 실행되도록 등록한다.  
 - 등록 후 1~2분 내 monitor.log에 새 라인이 자동으로 누적되는 것을 확인한다.  
 
