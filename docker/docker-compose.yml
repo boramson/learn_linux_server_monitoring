@@ -1,0 +1,17 @@
+services:
+    agent-linux:
+        build:
+            context: ..
+            dockerfile: docker/Dockerfile
+        image: agent-linux-practice:latest
+        container_name: agent-linux
+        platform: linux/amd64
+        ports:
+            - "20022:20022"
+            - "15034:15034"
+        cap_add:
+            - NET_ADMIN
+            - NET_RAW
+        stdin_open: true
+        tty: true
+        restart: unless-stopped
