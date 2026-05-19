@@ -36,7 +36,7 @@ secret/
 credentials/
 private/
 keys/
-.practice
+_practice
 
 service-account*.json
 google-credentials*.json
@@ -226,7 +226,7 @@ reports/generated/
 generated/
 tmp/
 temp/
-.temporary/
+_temporary/
 
 
 *.tmp
@@ -260,5 +260,5 @@ uploads/
 !README.md
 !.env.example
 !.gitignore
-.record
+_record
 
